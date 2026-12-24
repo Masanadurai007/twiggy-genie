@@ -1,0 +1,22 @@
+:root {
+  --bg: #120e1b;
+  --surface: #1d1730;
+  --surface-2: #2a2145;
+  --line: #2e2548;
+  --text: #f6f1ff;
+  --muted: #a99fc8;
+  --saffron: #ffb020;
+  --saffron-ink: #1a1200;
+  --chili: #ff6b66;
+  --chili-bg: #3a1b24;
+  --mint: #5cf2b0;
+  --mint-bg: #12362b;
+  --violet: #9b7bff;
+  --violet-soft: #c9b8ff;
+  --violet-bg: #2a1f55;
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}

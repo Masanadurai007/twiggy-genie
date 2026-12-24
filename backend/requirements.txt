@@ -1,0 +1,12 @@
+# Exact versions this project was tested with (Python 3.12).
+fastapi==0.129.2
+starlette==0.52.1
+uvicorn[standard]==0.58.0
+sqlalchemy==2.0.59
+psycopg2-binary==2.9.13
+pydantic==2.14.4
+pydantic-settings==2.16.4
+email-validator==2.4.0
+httpx==0.29.0
+mcp==1.30.0
+openai==1.109.1

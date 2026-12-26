@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
 import { eta, rupees } from '../../utils/format'
+import { dishImage } from '../../utils/foodImages'
 import { VegMark } from '../common/Marks'
 
 export default function CartPanel() {
@@ -19,6 +20,7 @@ export default function CartPanel() {
         <>
           {items.map((i) => (
             <div className="cart-line" key={i.dish_id}>
+              <img className="food-thumb sm" src={dishImage(i.name)} alt="" loading="lazy" />
               <VegMark type={i.veg_type} />
               <div className="grow"><b>{i.name}</b><div className="muted small">{rupees(i.unit_price)} each</div></div>
               <div className="stepper">

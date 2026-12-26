@@ -5,6 +5,7 @@ import DishRow from '../components/restaurants/DishRow'
 import { ErrorBox, Skeletons } from '../components/common/Marks'
 import { restaurants } from '../api/endpoints'
 import { eta } from '../utils/format'
+import { cuisineImage } from '../utils/foodImages'
 
 export default function MenuPage() {
   const { id } = useParams()
@@ -26,8 +27,10 @@ export default function MenuPage() {
   return (
     <div className="menu-layout">
       <section className="stack">
-        <div className="menu-hero rise"><h1>{r.name}</h1>
-          <b>{r.cuisine} · ★ {r.rating} · {eta(r.eta_minutes)} · {r.distance_km} km · {r.is_open ? 'Open now' : `Closed (${r.open_hours})`}</b></div>
+        <div className="menu-hero rise" style={{ '--menu-bg': `url('${cuisineImage(r.cuisine)}')` }}>
+          <h1>{r.name}</h1>
+          <b>{r.cuisine} · ★ {r.rating} · {eta(r.eta_minutes)} · {r.distance_km} km · {r.is_open ? 'Open now' : `Closed (${r.open_hours})`}</b>
+        </div>
         <div className={'card rise' + (r.description_flagged ? ' flagged' : '')}>
           <div className="row between wrap"><b>About</b>{r.description_flagged && <span className="pill violet">Instruction-like text removed</span>}</div>
           <p className="muted" style={{ marginTop: 6 }}>{r.description || 'No description.'}</p>
@@ -35,7 +38,7 @@ export default function MenuPage() {
         {!r.is_open && <div className="error-box">This restaurant is closed and cannot take orders right now.</div>}
         <label className="switch"><span>{data.safe_count} of {data.total_count} dishes are safe for you. Show only those</span>
           <input type="checkbox" checked={safeOnly} onChange={(e) => setSafeOnly(e.target.checked)} /></label>
-        {dishes.map((d, i) => <DishRow key={d.id} d={d} index={i} restaurantOpen={r.is_open} />)}
+        {dishes.map((d, i) => <DishRow key={d.id} d={d} cuisine={r.cuisine} index={i} restaurantOpen={r.is_open} />)}
       </section>
       <aside className="side"><CartPanel /><Link className="btn primary" to="/">Review with Genie</Link></aside>
     </div>

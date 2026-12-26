@@ -9,7 +9,10 @@ export default function Navbar() {
   const { cart } = useCart()
   return (
     <header className="nav">
-      <Link to="/" className="logo">twiggy<span>·genie</span></Link>
+      <Link to="/" className="logo">
+        <img className="logo-mark" src="/favicon.svg" alt="" />
+        <span>twiggy<b>·genie</b></span>
+      </Link>
       {user && (
         <nav aria-label="Main">
           {LINKS.map(([to, text]) => (

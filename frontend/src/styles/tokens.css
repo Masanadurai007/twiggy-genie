@@ -1,21 +1,37 @@
 :root {
-  --bg: #120e1b;
-  --surface: #1d1730;
-  --surface-2: #2a2145;
-  --line: #2e2548;
-  --text: #f6f1ff;
-  --muted: #a99fc8;
-  --saffron: #ffb020;
-  --saffron-ink: #1a1200;
-  --chili: #ff6b66;
-  --chili-bg: #3a1b24;
-  --mint: #5cf2b0;
-  --mint-bg: #12362b;
-  --violet: #9b7bff;
-  --violet-soft: #c9b8ff;
-  --violet-bg: #2a1f55;
-  --radius: 18px;
+  --bg: #f8fafc;
+  --bg-warm: #fff8f3;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --surface-warm: #fff4ec;
+  --line: #e2e8f0;
+  --line-soft: #f1f5f9;
+  --text: #0f172a;
+  --text-2: #334155;
+  --muted: #64748b;
+
+  --saffron: #ff6b1a;
+  --saffron-2: #ff9233;
+  --saffron-soft: #fff1e6;
+  --saffron-ink: #ffffff;
+
+  --chili: #dc2626;
+  --chili-bg: #fef2f2;
+  --mint: #059669;
+  --mint-bg: #ecfdf5;
+  --violet: #6d28d9;
+  --violet-soft: #5b21b6;
+  --violet-bg: #f5f3ff;
+
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.09);
+  --shadow-orange: 0 10px 24px rgba(255, 107, 26, 0.28);
+
+  --radius: 20px;
   --radius-sm: 12px;
+  --radius-xs: 8px;
   --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;

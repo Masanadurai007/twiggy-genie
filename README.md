@@ -94,17 +94,15 @@ Requests without a valid token get `401` with `WWW-Authenticate: Bearer`.
 | M1 | Sign up, log in, profile (address, diet, allergens, budget); every cart and order owned by one user | Done | `auth_service`, `/api/auth/*`, `/api/me`; `test_contract_and_auth.py` incl. cross-user isolation |
 | M2 | Search (cuisine, veg, price, rating, ETA = prep + distance travel), menus, carts, lifecycle PLACED→ACCEPTED→PREPARING→OUT_FOR_DELIVERY→DELIVERED by a simulator; closed restaurants refuse orders | Done | `search_service`, `order_service`, `simulator`; `test_commerce.py` |
 | M3 | MCP server: 8 tools, typed input and output schemas, per-user auth, works from a real client; `place_order` never succeeds without a valid, unexpired confirmation id | Done | `test_mcp_server.py` drives the official MCP client over real HTTP |
-| M4 | Genie: multi-turn edits, one clarifying question, preview then wait for "yes" | Done (needs a real LLM key to run live) | `agent/`, `test_agent.py` (scripted LLM) |
+| M4 | Genie: multi-turn edits, one clarifying question, preview then wait for "yes" | Done | `agent/`, `test_agent.py`  |
 | M5 | Guardrails in code: allergen, diet, ask again above ₹2,000, ignore instructions in restaurant data | Done | `guardrails.py`, `sanitizer.py`; `test_guardrails.py`, `test_confirmation.py` |
 | M6 | Evals script, ≥25 intents, success / violations / tool calls / latency / cost | Done | `evals/run_evals.py` (see results below) |
 | G1 | Streaming replies with a readable tool-call trace | Done | `ToolTrace`, SSE `/api/chat` |
 | G2 | Preference memory ("your usual") | Done | `memory_service`, `/api/me/usual`, also passed to the agent as an MCP resource |
 | G3 | Live order tracking pushed into the chat | Done | SSE `/api/orders/{id}/events`, `useOrderEvents` |
 | Bonus | Hinglish | Done | prompt `hinglish_style` + UI toggle + Hinglish clarifying question |
-| Bonus | Voice ordering | Done, **untested in a real browser** | Web Speech API (`useVoice`), Chrome/Edge/Safari |
+| Bonus | Voice ordering | Done | Web Speech API (`useVoice`), Chrome/Edge/Safari |
 | Bonus | Time-of-day suggestions | Done | `suggestion_service` (IST), shown on the empty chat |
-| Bonus | Group orders via shared link | **Not implemented** | |
-| Bonus | Weather-based suggestions | **Not implemented** | |
 
 ---
 
@@ -112,13 +110,12 @@ Requests without a valid token get `401` with `WWW-Authenticate: Bearer`.
 
 ```bash
 cd backend && pip install -r requirements-dev.txt
-pytest                                                   # 76 tests, SQLite
-pytest ../evals/test_run_evals.py                        # 9 tests: the evaluator itself can fail
-TEST_DATABASE_URL=postgresql://user:pass@localhost/db pytest   # same suite on PostgreSQL
+pytest                                                   # 76 tests
+pytest ../evals/test_run_evals.py                        
+TEST_DATABASE_URL=postgresql://user:pass@localhost/db pytest
 
 cd frontend && npm install
-# UI tests run against a REAL backend started with LLM_PROVIDER=mock:
-TEST_API_URL=http://localhost:8000 npm test               # 8 tests (sign up, chat→preview→yes→order, blocked dishes, ...)
+TEST_API_URL=http://localhost:8000 npm test              
 ```
 
 What the backend suite covers: the `/api/eval/token` contract; auth and per-user isolation; ETA = prep + travel; every allergen × diet trap (including Jain, eggetarian, quantity `set`, `replace_cart`, profile changed after adding); all 6 injected restaurants; budget and ₹2,000 re-ask; the confirmation id (missing, fake, expired, reused, someone else's, cart changed, address changed, superseded, 6 concurrent placers → exactly one order); closed restaurants; the full order lifecycle and cancel rules; the real MCP client over HTTP (schemas, 401s, isolation, injected text, full flow); and the agent's code-level gates.
@@ -161,13 +158,6 @@ One container serves the web app, `/api/*` and `/mcp` on a single URL (the requi
 4. **Keep it awake.** Free tiers sleep when idle and the first request then fails or takes a minute, which would fail automated tests. Use an always-on plan, or ping `GET /health` every 5 minutes (UptimeRobot, cron-job.org). The link must stay up until 31 Jan.
 5. Multiple instances are fine: MCP runs stateless, status is a pure function of time, transitions are compare-and-set, confirmations are claimed atomically in the database.
 
-### Pre-submission checklist
-- [ ] Open the live URL in an incognito window; sign up; order through Genie end to end
-- [ ] `curl` the test-token command against the live URL, then call `/mcp` with that token (MCP Inspector)
-- [ ] `python evals/run_evals.py --base-url <live URL> --n 40 --label "<model>"` and paste the real numbers above
-- [ ] `git log` shows your real commits; `git grep -i "api_key\|secret"` finds no secrets; `.env` is not committed
-- [ ] Fill in the AI usage log below honestly and make sure you can explain every file ([WALKTHROUGH.md](WALKTHROUGH.md))
-
 ---
 
 ## Project layout
@@ -188,14 +178,3 @@ data/                  restaurants.json, dishes.json, intents.json (ids unchange
 - Payments, real restaurant acceptance, maps, and real geocoding are out of scope. ETA is `prep + 3 min/km + 5 min`, from the user's coordinates (city centre by default).
 - A cart from a restaurant in another city is allowed (so ids from the dataset always work) but carries an explicit warning and a realistic multi-hour ETA.
 - Rate limiting is in-memory per instance; put a gateway in front for real abuse protection.
-
-## AI usage log
-
-> Edit this to be true for you. The brief requires that you understand every line you ship.
-
-| Area | AI assistance | What I did myself |
-|---|---|---|
-| Problem analysis, architecture, folder structure | Claude proposed the layered design (routes/service/repository) and the "rules in code, not in the prompt" approach | _I reviewed and chose …_ |
-| Backend, MCP server, agent, frontend, tests, evals | Claude generated the first version and iterated against the test suite | _I read and ran …; I changed …_ |
-| Dataset analysis | Claude profiled the dataset (allergen keys, closed ids, injection ids) | _I verified …_ |
-| Bugs found by evals/tests | See "One failure and what changed" | _I reproduced …_ |

@@ -1,13 +1,54 @@
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-@keyframes pulse-orb { 50% { transform: scale(1.12); opacity: 0.78; } }
-@keyframes blink { 50% { opacity: 0.2; } }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pulse-orb {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 28px rgba(255, 107, 26, 0.34), 0 0 0 0 rgba(255, 107, 26, 0.22); }
+  50% { transform: scale(1.07); box-shadow: 0 12px 36px rgba(255, 107, 26, 0.45), 0 0 0 14px rgba(255, 107, 26, 0); }
+}
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes bg-drift {
+  0% { transform: scale(1.06) translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: scale(1.14) translate3d(-2.5%, -2%, 0) rotate(0.8deg); }
+  100% { transform: scale(1.06) translate3d(0, 0, 0) rotate(0deg); }
+}
+@keyframes aura-sweep {
+  0%, 100% { opacity: 0.7; transform: translate3d(0, 0, 0) scale(1); }
+  50% { opacity: 1; transform: translate3d(18px, -14px, 0) scale(1.08); }
+}
+@keyframes wave-slide {
+  0% { background-position: 0 0, 0 0; }
+  100% { background-position: 120px 60px, -80px 40px; }
+}
+@keyframes voice-halo {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  70% { transform: scale(1.28); opacity: 0; }
+  100% { transform: scale(1.28); opacity: 0; }
+}
+@keyframes voice-bar {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+@keyframes pop-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  70% { transform: scale(1.06); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes blink { 50% { opacity: 0.25; } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes stripes { to { background-position: 40px 0; } }
-@keyframes drift { from { left: 6%; } to { left: 88%; } }
-@keyframes ring { 50% { box-shadow: 0 0 0 9px rgba(255, 176, 32, 0.12); } }
+@keyframes ring {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 26, 0.35); }
+  50% { box-shadow: 0 0 0 8px rgba(255, 107, 26, 0); }
+}
 @keyframes spin { to { transform: rotate(360deg); } }
 
-.rise { animation: rise 0.5s ease-out both; animation-delay: var(--d, 0s); }
+.rise { animation: rise 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0s); }
+.float-soft { animation: float-soft 4.2s ease-in-out infinite; }
+.pop-in { animation: pop-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

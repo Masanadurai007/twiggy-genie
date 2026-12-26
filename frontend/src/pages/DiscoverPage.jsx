@@ -5,6 +5,7 @@ import RestaurantCard from '../components/restaurants/RestaurantCard'
 import { ErrorBox, Skeletons } from '../components/common/Marks'
 import { restaurants } from '../api/endpoints'
 import { useAuth } from '../context/AuthContext'
+import { FOOD_CATEGORIES } from '../utils/foodImages'
 
 const EMPTY = { cuisine: '', max_price: '', max_eta_minutes: '', min_rating: '', min_spice: '', max_spice: '', veg_only: false, include_closed: false }
 
@@ -27,10 +28,28 @@ export default function DiscoverPage() {
 
   return (
     <div>
-      <div className="row between wrap" style={{ marginBottom: 18 }}>
-        <div><h1>Hungry in {user.city}?</h1><p className="muted">Only dishes that are safe for your diet and allergens are listed.</p></div>
-        <Link className="btn primary" to="/">Ask Genie instead</Link>
+      <section className="discover-banner rise">
+        <div className="stack" style={{ gap: 10 }}>
+          <span className="pill saffron" style={{ alignSelf: 'flex-start' }}>Safe for {user.diet || 'your'} profile</span>
+          <h1>Hungry in {user.city}?</h1>
+          <p className="muted">Only dishes that are safe for your diet and allergens are listed. Browse by category or ask Genie to build your cart.</p>
+          <div className="row wrap">
+            <Link className="btn primary" to="/">Ask Genie instead</Link>
+          </div>
+        </div>
+        <img src="/images/hero-banner.jpg" alt="Fresh curated food spread" className="float-soft" />
+      </section>
+
+      <div className="cat-strip" aria-label="Food categories">
+        {FOOD_CATEGORIES.map((c) => (
+          <button key={c.label} type="button" className={'cat-chip' + (f.cuisine === c.key ? ' on' : '')}
+            onClick={() => setF({ ...f, cuisine: c.key })}>
+            <img src={c.img} alt="" loading="lazy" />
+            <span>{c.label}</span>
+          </button>
+        ))}
       </div>
+
       <div className="discover">
         <FilterSidebar f={f} set={setF} reset={() => { setF(EMPTY); setQ('') }} />
         <section>

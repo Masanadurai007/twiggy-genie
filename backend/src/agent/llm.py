@@ -63,6 +63,9 @@ class OpenAICompatLLM:
                     for tc in delta.tool_calls or []:
                         slot = calls.setdefault(tc.index, {"id": "", "name": "", "arguments": ""})
                         slot["id"] = tc.id or slot["id"]
+                        extra = (getattr(tc, "model_extra", None) or {}).get("extra_content")   # NEW
+                        if extra:                                                              # NEW
+                            slot["extra_content"] = extra                                      # NEW
                         if tc.function:
                             slot["name"] += tc.function.name or ""
                             slot["arguments"] += tc.function.arguments or ""

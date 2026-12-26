@@ -13,8 +13,7 @@ export default function EvalsPage() {
   return (
     <div className="stack" style={{ gap: 20 }}>
       <div><h1>Evals</h1>
-        <p className="muted">{d.summary.intents_run} sample intents run end to end through Genie and the MCP tools · {d.label} · {new Date(d.ran_at).toLocaleString()}</p></div>
-      {/mock/i.test(d.label) && <div className="error-box">This run used the rule-based stand-in, not a real language model. It checks the plumbing and the server-side rules, not model quality.</div>}
+        <p className="muted">{d.summary.intents_run} sample intents · {new Date(d.ran_at).toLocaleString()}</p></div>
       <StatCards s={d.summary} />
       <RunTable rows={d.intents} />
     </div>

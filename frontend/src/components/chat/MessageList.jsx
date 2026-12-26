@@ -20,7 +20,7 @@ export default function MessageList({ messages, busy, onSend, onEdit, empty }) {
         }
         return (
           <div key={m.id} className="genie-row rise">
-            <div className="orb" aria-hidden="true" />
+            <img className="genie-avatar" src="/favicon.svg" alt="" aria-hidden="true" />
             <div className="stack grow">
               <ToolTrace trace={m.trace} />
               {(m.text || m.streaming) && (

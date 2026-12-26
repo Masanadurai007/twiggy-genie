@@ -187,9 +187,11 @@ class GenieAgent:
                             stats["output_tokens"] += ev.data["output"]
                     msg = {"role": "assistant", "content": text or None}
                     if calls:
-                        msg["tool_calls"] = [{"id": c["id"] or f"call_{i}", "type": "function",
-                                              "function": {"name": c["name"], "arguments": c["arguments"] or "{}"}}
-                                             for i, c in enumerate(calls)]
+                        msg["tool_calls"] = [
+                            {"id": c["id"] or f"call_{i}", "type": "function",
+                             "function": {"name": c["name"], "arguments": c["arguments"] or "{}"},
+                             **({"extra_content": c["extra_content"]} if c.get("extra_content") else {})}
+                            for i, c in enumerate(calls)]
                         for i, c in enumerate(calls):
                             c["id"] = c["id"] or f"call_{i}"
                     turn_msgs.append(msg)

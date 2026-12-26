@@ -23,9 +23,13 @@ export default function AuthPage() {
   return (
     <div className="auth-wrap">
       <section className="card hero rise">
-        <div className="orb big" aria-hidden="true" />
+        <div className="row" style={{ gap: 14 }}>
+          <div className="orb big" aria-hidden="true" />
+          <span className="pill saffron">Enterprise AI Food Commerce</span>
+        </div>
         <h1>Your wish,<br />safely granted.</h1>
         <p className="muted">Tell Genie what you feel like eating. It knows your diet and allergens, shows you the order first, and never orders without your yes.</p>
+        <img className="hero-banner-img" src="/images/hero-banner.jpg" alt="Curated fresh dishes" />
         <ul className="points">
           <li>Allergen and diet rules enforced by the server, not by a prompt</li>
           <li>One-time confirmation before any order is placed</li>

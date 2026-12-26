@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useCart } from '../../context/CartContext'
 import { eta, rupees } from '../../utils/format'
+import { dishImage } from '../../utils/foodImages'
 import { Spice, VegMark } from '../common/Marks'
 
-export default function DishRow({ d, restaurantOpen, index = 0 }) {
+export default function DishRow({ d, cuisine = '', restaurantOpen, index = 0 }) {
   const { add, cart } = useCart()
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState(null)
@@ -21,10 +22,11 @@ export default function DishRow({ d, restaurantOpen, index = 0 }) {
   return (
     <div className={'card dish rise' + (blocked ? ' blocked' : '')} style={{ '--d': `${Math.min(index, 14) * 0.03}s` }}>
       <div className="row wrap">
+        <img className="food-thumb" src={dishImage(d.name, cuisine)} alt="" loading="lazy" />
         <VegMark type={d.veg_type} />
         <div className="grow">
           <b>{d.name}</b>
-          <div className="muted small row wrap" style={{ gap: 8 }}>
+          <div className="muted small row wrap" style={{ gap: 8, marginTop: 3 }}>
             <Spice level={d.spice_level} /><span>{eta(d.eta_minutes)}</span>
             {d.jain_friendly && <span className="pill mint">Jain</span>}
             {d.allergens.map((a) => <span className="pill" key={a}>{a.replace('_', ' ')}</span>)}

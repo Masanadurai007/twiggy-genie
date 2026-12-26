@@ -30,7 +30,7 @@ settings = get_settings()
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 log = logging.getLogger("twiggy")
 
-from twiggy_mcp.server import build_mcp_asgi  # noqa: E402  (needs the sys.path entry above)
+from twiggy_mcp.server import build_mcp_asgi  
 
 
 @asynccontextmanager

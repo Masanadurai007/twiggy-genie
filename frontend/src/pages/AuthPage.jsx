@@ -23,17 +23,14 @@ export default function AuthPage() {
   return (
     <div className="auth-wrap">
       <section className="card hero rise">
-        <div className="row" style={{ gap: 14 }}>
-          <div className="orb big" aria-hidden="true" />
-          <span className="pill saffron">Enterprise AI Food Commerce</span>
-        </div>
+        <div className="orb big" aria-hidden="true" />
         <h1>Your wish,<br />safely granted.</h1>
         <p className="muted">Tell Genie what you feel like eating. It knows your diet and allergens, shows you the order first, and never orders without your yes.</p>
         <img className="hero-banner-img" src="/images/hero-banner.jpg" alt="Curated fresh dishes" />
         <ul className="points">
-          <li>Allergen and diet rules enforced by the server, not by a prompt</li>
-          <li>One-time confirmation before any order is placed</li>
-          <li>The same tools work from Claude, ChatGPT or Cursor over MCP</li>
+          <li>Your allergies and diet are checked on every dish, every time.</li>
+          <li>You see the full order and total before anything is placed.</li>
+          <li>Also works from your favourite AI assistant.</li>
         </ul>
       </section>
       <form className="card rise" style={{ '--d': '0.1s' }} onSubmit={submit} aria-label={mode === 'login' ? 'Log in' : 'Sign up'}>

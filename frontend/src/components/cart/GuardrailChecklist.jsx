@@ -13,11 +13,11 @@ export default function GuardrailChecklist() {
     ['Restaurant is open', !has('restaurant_closed'), 'open', 'closed'],
     ['Budget', !cart?.over_budget, 'within', 'over'],
     ['Above ₹2,000 asks twice', !cart?.high_value, 'not hit', 'will ask'],
-    ['Restaurant text treated as data', true, 'always', ''],
+    ['Menu text can\'t give Genie orders', true, 'always', ''],
   ]
   return (
     <section className="card" aria-label="Guardrails">
-      <h3 style={{ marginBottom: 6 }}>Guardrails, enforced in code</h3>
+      <h3 style={{ marginBottom: 6 }}>Your safety checks</h3>
       {rows.map(([text, ok, yes, no]) => (
         <div className="line" key={text}>
           <span className="row"><i className="dot" style={{ background: ok ? 'var(--mint)' : 'var(--chili)' }} />{text}</span>

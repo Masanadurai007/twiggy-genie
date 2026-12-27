@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { AllergenPicker, DietPicker } from '../components/profile/Pickers'
 import { ErrorBox } from '../components/common/Marks'
@@ -20,7 +20,7 @@ export default function ProfilePage() {
   return (
     <form className="card profile rise" onSubmit={submit}>
       <h2>Profile</h2>
-      <p className="muted" style={{ margin: '6px 0 18px' }}>{params.get('welcome') ? 'Welcome! ' : ''}Genie and every MCP tool check these rules in code before anything reaches your cart.</p>
+      <p className="muted" style={{ margin: '6px 0 18px' }}>{params.get('welcome') ? 'Welcome! ' : ''}Genie checks these rules on every dish before anything reaches your cart.</p>
       <ErrorBox error={err} />
       {saved && <div className="ok-box" role="status">Saved. Your next order uses these rules.</div>}
       <label className="field"><span>Name</span><input className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} /></label>
@@ -32,6 +32,9 @@ export default function ProfilePage() {
       <div className="field"><span>Diet</span><DietPicker value={f.diet} onChange={(diet) => setF({ ...f, diet })} /></div>
       <div className="field"><span>Allergens</span><AllergenPicker value={f.allergens} onChange={(allergens) => setF({ ...f, allergens })} /></div>
       <button className="btn primary" disabled={busy}>{busy ? 'Saving…' : 'Save profile'}</button>
+      <div style={{ marginTop: 22, paddingTop: 14, borderTop: '1px solid var(--line)' }}>
+        <Link to="/console" className="muted small" style={{ textDecoration: 'none' }}>Developer access (MCP)</Link>
+      </div>
     </form>
   )
 }

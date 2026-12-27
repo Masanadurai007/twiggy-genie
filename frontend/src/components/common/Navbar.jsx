@@ -2,7 +2,7 @@ import { NavLink, Link } from 'react-router-dom'
 import { useAuth } from '../../context/AuthContext'
 import { useCart } from '../../context/CartContext'
 
-const LINKS = [['/', 'Genie'], ['/discover', 'Discover'], ['/track', 'Orders'], ['/console', 'MCP'], ['/evals', 'Evals'], ['/profile', 'Profile']]
+const LINKS = [['/', 'Genie'], ['/discover', 'Discover'], ['/track', 'Orders'], ['/profile', 'Profile']]
 
 export default function Navbar() {
   const { user, logout } = useAuth()
